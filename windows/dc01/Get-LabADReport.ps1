@@ -16,8 +16,8 @@ Get-ADOrganizationalUnit -Filter * | Sort-Object DistinguishedName |
     Select-Object Name, DistinguishedName | Format-Table -AutoSize
 
 Write-Host "== Users in Lab Users ==" -ForegroundColor Cyan
-Get-ADUser -SearchBase "OU=Lab Users,$domainDN" -Filter * -Properties Department, MemberOf |
-    Select-Object SamAccountName, Name, Enabled, Department,
+Get-ADUser -SearchBase "OU=Lab Users,$domainDN" -Filter * -Properties Department, MemberOf, LockedOut, LastLogonDate, PasswordLastSet |
+    Select-Object SamAccountName, Name, Enabled, LockedOut, LastLogonDate, PasswordLastSet, Department,
         @{ Name = 'Groups'; Expression = { ($_.MemberOf | ForEach-Object { ($_ -split ',')[0] -replace '^CN=' }) -join ', ' } } |
     Format-Table -AutoSize
 
