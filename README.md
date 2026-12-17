@@ -1,3 +1,48 @@
-# Homelab: hybrid Active Directory, Microsoft 365 and Linux
+﻿# Homelab: hybrid Active Directory, Microsoft 365 and Linux
 
-Home lab built in VMware Workstation: DC01 (Windows Server 2022), PC01 (Windows 11), UBU01 (Ubuntu Server 26.04).
+A small company network built on one PC to practise IT support and system administration: Windows Server, Active Directory, Microsoft 365 (Entra ID, Intune, Conditional Access), Linux, and documented troubleshooting.
+
+## Lab machines
+
+| Machine | OS | Role |
+| --- | --- | --- |
+| DC01 | Windows Server 2022 | Domain controller for `lab.local`, DNS, file server |
+| PC01 | Windows 11 Pro | Domain-joined client, hybrid joined to Microsoft Entra ID, managed by Intune |
+| UBU01 | Ubuntu Server 26.04 LTS | Linux server joined to Active Directory (realmd/SSSD), key-only SSH, ufw firewall |
+
+Hypervisor: VMware Workstation Pro (migrated from VirtualBox). Networks: an isolated lab LAN (192.168.10.0/24) for domain traffic, plus NAT for internet access.
+
+## What I built
+
+- Migration: moved the live domain controller and client from VirtualBox to VMware Workstation, recovering DC01 from boot failures in WinRE, removing leftover drivers and ghost network adapters, and fixing a clock skew that broke Entra Connect
+- Active Directory: OUs, users, security groups, Group Policy, department file shares with share and NTFS permissions
+- Hybrid identity: Entra Connect Sync (Password Hash Sync, OU filtering, soft match of existing cloud users)
+- Device management: hybrid join, Intune auto-enrolment, BitLocker compliance with a virtual TPM
+- Conditional Access: MFA for all users, compliant device for IT, tested in Report-only first, break-glass account excluded
+- Linux: static networking (netplan), LVM, users and permissions, sudo, SSH keys, ufw, AD join with login and sudo limited to an AD group
+
+## Troubleshooting tickets
+
+15 break-and-fix tickets, each documented with symptom, diagnosis, cause, fix and verification.
+
+| Area | Examples |
+| --- | --- |
+| Active Directory | Disabled account, password reset, share access denied, GPO scope, DNS pointing to a public server |
+| Microsoft 365 | Conditional Access block (non-compliant device), sync stopped, user soft-deleted after an OU move |
+| Linux | AD login policy, SSH key file permissions, wrong DNS server in netplan, firewall rule order |
+
+## Repository layout
+
+| Folder | Contents |
+| --- | --- |
+| `windows/` | PowerShell scripts for DC01 and PC01 |
+| `linux/` | Sanitised UBU01 configuration files |
+| `docs/` | Build notes and ticket write-ups |
+
+## Security
+
+No passwords, keys, tenant names or other secrets are stored in this repository. Scripts prompt for credentials at run time. `.gitignore` blocks key, certificate, `.env` and log files, and every commit is reviewed before it is pushed.
+
+## Roadmap
+
+Done: Active Directory, Microsoft 365, Ubuntu Linux. In progress: Git and GitHub. Next: Docker, automation with PowerShell, Bash and GitHub Actions, Kubernetes, Grafana monitoring.
