@@ -45,4 +45,4 @@ No passwords, keys, tenant names or other secrets are stored in this repository.
 
 ## Roadmap
 
-Done: Active Directory, Microsoft 365, Ubuntu Linux (with Linux tickets L1-L4). In progress: Git and GitHub. Next: Docker, automation with PowerShell, Bash and GitHub Actions, Kubernetes, Grafana monitoring.
+Done: Active Directory, Microsoft 365, Ubuntu Linux (with Linux tickets L1-L4). In progress: Git and GitHub. Next: Docker, automation with PowerShell, Bash and GitHub Actions, Kubernetes, Grafana and Prometheus monitoring.
