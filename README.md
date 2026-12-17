@@ -20,16 +20,18 @@ Hypervisor: VMware Workstation Pro (migrated from VirtualBox). Networks: an isol
 - Device management: hybrid join, Intune auto-enrolment, BitLocker compliance with a virtual TPM
 - Conditional Access: MFA for all users, compliant device for IT, tested in Report-only first, break-glass account excluded
 - Linux: static networking (netplan), LVM, users and permissions, sudo, SSH keys, ufw, AD join with login and sudo limited to an AD group
+- Git and GitHub: this repository, one SSH key per machine, branches and pull requests, a GitHub Actions lint check, a ruleset on main, secret scanning with push protection
 
 ## Troubleshooting tickets
 
-15 break-and-fix tickets, each documented with symptom, diagnosis, cause, fix and verification.
+19 break-and-fix tickets, each documented with symptom, diagnosis, cause, fix and verification.
 
 | Area | Examples |
 | --- | --- |
 | Active Directory | Disabled account, password reset, share access denied, GPO scope, DNS pointing to a public server |
 | Microsoft 365 | Conditional Access block (non-compliant device), sync stopped, user soft-deleted after an OU move |
 | Linux | AD login policy, SSH key file permissions, wrong DNS server in netplan, firewall rule order |
+| Git | Rejected push, merge conflict, leaked secret removed from history, HTTPS remote and key permissions |
 
 ## Repository layout
 
@@ -37,13 +39,13 @@ Hypervisor: VMware Workstation Pro (migrated from VirtualBox). Networks: an isol
 | --- | --- |
 | `windows/` | PowerShell scripts for DC01 and PC01 |
 | `linux/` | Sanitised UBU01 configuration files |
-| `docs/` | Build notes and ticket write-ups |
+| `.github/workflows/` | GitHub Actions: PSScriptAnalyzer lint on every push and pull request |
 
 ## Security
 
-No passwords, keys, tenant names or other secrets are stored in this repository. Scripts prompt for credentials at run time. `.gitignore` blocks key, certificate, `.env` and log files, and every commit is reviewed before it is pushed.
+No passwords, keys, tenant names or other secrets are stored in this repository. Scripts run with the signed-in admin's rights, and unattended jobs read credentials from root-only files kept outside the repository. `.gitignore` blocks key, certificate, credential, `.env` and log files; staged changes are checked for secrets before each commit, and GitHub secret scanning with push protection is enabled.
 
 ## Roadmap
 
-Done: Active Directory, Microsoft 365, Ubuntu Linux (with Linux tickets L1-L4). In progress: Git and GitHub (branches, pull requests, Actions). Next: Docker, automation with PowerShell, Bash and GitHub Actions, Kubernetes, Grafana and Prometheus monitoring.
+Done: Active Directory, Microsoft 365, Ubuntu Linux (with Linux tickets L1-L4), Git and GitHub (branches, pull requests, Actions, tickets G1-G4). Next: Docker, automation with PowerShell, Bash and GitHub Actions, Kubernetes, Grafana and Prometheus monitoring.
 
