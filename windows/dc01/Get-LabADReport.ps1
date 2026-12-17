@@ -11,17 +11,17 @@
 $domainDN = (Get-ADDomain).DistinguishedName
 $labOUs   = 'Lab Users', 'Lab Groups', 'Lab Computers'
 
-Write-Host "`n== Organizational units ==" -ForegroundColor Cyan
+Write-Output "`n== Organizational units =="
 Get-ADOrganizationalUnit -Filter * | Sort-Object DistinguishedName |
     Select-Object Name, DistinguishedName | Format-Table -AutoSize
 
-Write-Host "== Users in Lab Users ==" -ForegroundColor Cyan
+Write-Output "== Users in Lab Users =="
 Get-ADUser -SearchBase "OU=Lab Users,$domainDN" -Filter * -Properties Department, MemberOf, LockedOut, LastLogonDate, PasswordLastSet |
     Select-Object SamAccountName, Name, Enabled, LockedOut, LastLogonDate, PasswordLastSet, Department,
         @{ Name = 'Groups'; Expression = { ($_.MemberOf | ForEach-Object { ($_ -split ',')[0] -replace '^CN=' }) -join ', ' } } |
     Format-Table -AutoSize
 
-Write-Host "== Groups in Lab Groups ==" -ForegroundColor Cyan
+Write-Output "== Groups in Lab Groups =="
 Get-ADGroup -SearchBase "OU=Lab Groups,$domainDN" -Filter * | ForEach-Object {
     [pscustomobject]@{
         Group   = $_.Name
@@ -29,7 +29,7 @@ Get-ADGroup -SearchBase "OU=Lab Groups,$domainDN" -Filter * | ForEach-Object {
     }
 } | Format-Table -AutoSize
 
-Write-Host "== GPO links on lab OUs ==" -ForegroundColor Cyan
+Write-Output "== GPO links on lab OUs =="
 $labOUs | ForEach-Object {
     [pscustomobject]@{
         OU   = $_
@@ -37,7 +37,7 @@ $labOUs | ForEach-Object {
     }
 } | Format-Table -AutoSize
 
-Write-Host "== File shares (excluding admin and system shares) ==" -ForegroundColor Cyan
+Write-Output "== File shares (excluding admin and system shares) =="
 Get-SmbShare | Where-Object { -not $_.Special -and $_.Name -notin 'NETLOGON', 'SYSVOL' } | ForEach-Object {
     [pscustomobject]@{
         Share       = $_.Name
