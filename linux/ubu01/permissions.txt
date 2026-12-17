@@ -1,0 +1,6 @@
+600 root:root /etc/netplan/01-lab.yaml
+644 root:root /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+644 root:root /etc/ssh/sshd_config.d/10-lab-hardening.conf
+440 root:root /etc/sudoers.d/lab-ad-it
+644 root:root /etc/chrony/sources.d/lab-dc.sources
+640 root:sssd /etc/sssd/sssd.conf
