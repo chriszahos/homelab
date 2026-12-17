@@ -46,5 +46,3 @@ No passwords, keys, tenant names or other secrets are stored in this repository.
 ## Roadmap
 
 Done: Active Directory, Microsoft 365, Ubuntu Linux. In progress: Git and GitHub. Next: Docker, automation with PowerShell, Bash and GitHub Actions, Kubernetes, Grafana monitoring.
-
-TEST LINE - pushed mistake
