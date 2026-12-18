@@ -1,0 +1,54 @@
+name: labstatus
+
+services:
+  app:
+    build: ./app
+    image: labstatus:0.2
+    restart: unless-stopped
+    environment:
+      APP_VERSION: "0.2"
+      DB_HOST: db
+      DB_NAME: labstatus
+      DB_USER: labstatus
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    ports:
+      - "192.168.114.30:8080:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - frontend
+      - backend
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: labstatus
+      POSTGRES_USER: labstatus
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labstatus -d labstatus"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - backend
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+
+volumes:
+  dbdata:
+
+networks:
+  frontend:
+  backend:
+    internal: true
