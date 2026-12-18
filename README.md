@@ -21,10 +21,11 @@ Hypervisor: VMware Workstation Pro (migrated from VirtualBox). Networks: an isol
 - Conditional Access: MFA for all users, compliant device for IT, tested in Report-only first, break-glass account excluded
 - Linux: static networking (netplan), LVM, users and permissions, sudo, SSH keys, ufw, AD join with login and sudo limited to an AD group
 - Git and GitHub: this repository, one SSH key per machine, branches and pull requests, a GitHub Actions lint check, a ruleset on main, secret scanning with push protection
+- Docker: Docker Engine on the Ubuntu server and a two-tier Compose service (Flask + PostgreSQL) with non-root containers, health checks, an internal-only database network, a named volume, and a database password mounted from a file kept out of Git. Published ports are bound to one IP, because Docker-published ports bypass the ufw firewall
 
 ## Troubleshooting tickets
 
-19 break-and-fix tickets, each documented with symptom, diagnosis, cause, fix and verification.
+23 break-and-fix tickets, each documented with symptom, diagnosis, cause, fix and verification.
 
 | Area | Examples |
 | --- | --- |
@@ -32,6 +33,7 @@ Hypervisor: VMware Workstation Pro (migrated from VirtualBox). Networks: an isol
 | Microsoft 365 | Conditional Access block (non-compliant device), sync stopped, user soft-deleted after an OU move |
 | Linux | AD login policy, SSH key file permissions, wrong DNS server in netplan, firewall rule order |
 | Git | Rejected push, merge conflict, leaked secret removed from history, HTTPS remote and key permissions |
+| Docker | Port taken by another container, crash loop from a Compose override file, database volume dropped from the config, typo in an image tag |
 
 ## Repository layout
 
@@ -39,13 +41,14 @@ Hypervisor: VMware Workstation Pro (migrated from VirtualBox). Networks: an isol
 | --- | --- |
 | `windows/` | PowerShell scripts for DC01 and PC01 |
 | `linux/` | Sanitised UBU01 configuration files |
+| `docker/` | Docker Compose projects: `labstatus` (Dockerfile, compose.yaml, README) |
 | `.github/workflows/` | GitHub Actions: PSScriptAnalyzer lint on every push and pull request |
 
 ## Security
 
-No passwords, keys, tenant names or other secrets are stored in this repository. Scripts run with the signed-in admin's rights, and unattended jobs read credentials from root-only files kept outside the repository. `.gitignore` blocks key, certificate, credential, `.env` and log files; staged changes are checked for secrets before each commit, and GitHub secret scanning with push protection is enabled.
+No passwords, keys, tenant names or other secrets are stored in this repository. Scripts run with the signed-in admin's rights, and unattended jobs read credentials from root-only files kept outside the repository. `.gitignore` blocks key, certificate, credential, `.env` and log files; staged changes are checked for secrets before each commit, and GitHub secret scanning with push protection is enabled. Container secrets are mounted from files outside Git at run time.
 
 ## Roadmap
 
-Done: Active Directory, Microsoft 365, Ubuntu Linux (with Linux tickets L1-L4), Git and GitHub (branches, pull requests, Actions, tickets G1-G4). Next: Docker, automation with PowerShell, Bash and GitHub Actions, Kubernetes, Grafana and Prometheus monitoring.
+Done: Active Directory, Microsoft 365, Ubuntu Linux (with Linux tickets L1-L4), Git and GitHub (branches, pull requests, Actions, tickets G1-G4), Docker (Engine, Compose service, tickets D1-D4). Next: automation with PowerShell, Bash and GitHub Actions, Kubernetes, Grafana and Prometheus monitoring.
 
