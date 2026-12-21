@@ -1,0 +1,4 @@
+# Line endings: Linux scripts and unit files must stay LF, even when edited on Windows
+*.sh      text eol=lf
+*.service text eol=lf
+*.timer   text eol=lf
