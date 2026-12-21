@@ -22,6 +22,7 @@ Hypervisor: VMware Workstation Pro (migrated from VirtualBox). Networks: an isol
 - Linux: static networking (netplan), LVM, users and permissions, sudo, SSH keys, ufw, AD join with login and sudo limited to an AD group
 - Git and GitHub: this repository, one SSH key per machine, branches and pull requests, a GitHub Actions lint check, a ruleset on main, secret scanning with push protection
 - Docker: Docker Engine on the Ubuntu server and a two-tier Compose service (Flask + PostgreSQL) with non-root containers, health checks, an internal-only database network, a named volume, and a database password mounted from a file kept out of Git. Published ports are bound to one IP, because Docker-published ports bypass the ufw firewall
+- Automation: a PowerShell onboarding script that creates users from a CSV (dry run with `-WhatIf`, rolls back half-created accounts, safe to run twice); a weekly AD report run by Task Scheduler as SYSTEM; a Bash health check that reports through exit codes; a daily database backup run by a systemd timer, verified and proven with a test restore. CI runs PSScriptAnalyzer and ShellCheck and rejects Linux scripts with Windows line endings
 
 ## Troubleshooting tickets
 
@@ -40,15 +41,14 @@ Hypervisor: VMware Workstation Pro (migrated from VirtualBox). Networks: an isol
 | Folder | Contents |
 | --- | --- |
 | `windows/` | PowerShell scripts for DC01 and PC01 |
-| `linux/` | Sanitised UBU01 configuration files |
+| `linux/` | Sanitised UBU01 configuration files, Bash scripts (`ubu01/scripts/`) and systemd units (`ubu01/systemd/`) |
 | `docker/` | Docker Compose projects: `labstatus` (Dockerfile, compose.yaml, README) |
-| `.github/workflows/` | GitHub Actions: PSScriptAnalyzer lint on every push and pull request |
+| `.github/workflows/` | GitHub Actions: PSScriptAnalyzer, ShellCheck and a line-ending check on every pull request and push to main |
 
 ## Security
 
-No passwords, keys, tenant names or other secrets are stored in this repository. Scripts run with the signed-in admin's rights, and unattended jobs read credentials from root-only files kept outside the repository. `.gitignore` blocks key, certificate, credential, `.env` and log files; staged changes are checked for secrets before each commit, and GitHub secret scanning with push protection is enabled. Container secrets are mounted from files outside Git at run time.
+No passwords, keys, tenant names or other secrets are stored in this repository. Scripts run with the signed-in admin's rights, and unattended jobs read credentials from root-only files kept outside the repository. Scheduled jobs run as SYSTEM or root from folders only administrators can change, so they need no stored passwords. `.gitignore` blocks key, certificate, credential, `.env` and log files; staged changes are checked for secrets before each commit, and GitHub secret scanning with push protection is enabled. Container secrets are mounted from files outside Git at run time.
 
 ## Roadmap
 
-Done: Active Directory, Microsoft 365, Ubuntu Linux (with Linux tickets L1-L4), Git and GitHub (branches, pull requests, Actions, tickets G1-G4), Docker (Engine, Compose service, tickets D1-D4). Next: automation with PowerShell, Bash and GitHub Actions, Kubernetes, Grafana and Prometheus monitoring.
-
+Done: Active Directory, Microsoft 365, Ubuntu Linux (with Linux tickets L1-L4), Git and GitHub (branches, pull requests, Actions, tickets G1-G4), Docker (Engine, Compose service, tickets D1-D4), automation (PowerShell, Bash, systemd timers, GitHub Actions). Next: Kubernetes, Grafana and Prometheus monitoring.
