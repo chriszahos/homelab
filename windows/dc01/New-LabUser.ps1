@@ -27,7 +27,7 @@ param(
 $departmentGroups = @{ IT = 'IT'; Sales = 'Sales'; HR = 'HR' }
 $count = @{ Created = 0; Skipped = 0; Errors = 0 }
 
-function Write-Log {
+function Write-LabLog {
     param([string]$Status, [string]$Message)
     $line = '{0}  {1,-7} {2}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Status, $Message
     Add-Content -Path $LogPath -Value $line -WhatIf:$false
@@ -40,7 +40,7 @@ if (-not (Test-Path -Path $logDir)) {
 }
 
 $users = Import-Csv -Path $CsvPath
-Write-Log -Status 'START' -Message "$($users.Count) rows in $CsvPath (WhatIf: $WhatIfPreference)"
+Write-LabLog -Status 'START' -Message "$($users.Count) rows in $CsvPath (WhatIf: $WhatIfPreference)"
 
 if (-not $WhatIfPreference) {
     $password = Read-Host -Prompt 'Temporary password for the new users' -AsSecureString
@@ -50,12 +50,12 @@ foreach ($u in $users) {
     $sam = ($u.GivenName.Substring(0, 1) + $u.Surname).ToLower()
 
     if (-not $departmentGroups.ContainsKey($u.Department)) {
-        Write-Log -Status 'ERROR' -Message "$sam unknown department '$($u.Department)'"
+        Write-LabLog -Status 'ERROR' -Message "$sam unknown department '$($u.Department)'"
         $count.Errors++
         continue
     }
     if (Get-ADUser -Filter "SamAccountName -eq '$sam'") {
-        Write-Log -Status 'SKIP' -Message "$sam already exists"
+        Write-LabLog -Status 'SKIP' -Message "$sam already exists"
         $count.Skipped++
         continue
     }
@@ -78,7 +78,7 @@ foreach ($u in $users) {
             }
             New-ADUser @params -ErrorAction Stop
             Add-ADGroupMember -Identity $group -Members $sam -ErrorAction Stop
-            Write-Log -Status 'CREATED' -Message "$sam ($($u.Department), $group)"
+            Write-LabLog -Status 'CREATED' -Message "$sam ($($u.Department), $group)"
             $count.Created++
         }
         catch {
@@ -87,10 +87,10 @@ foreach ($u in $users) {
                 Remove-ADUser -Identity $sam -Confirm:$false -WhatIf:$false
                 $reason += ' (half-made account removed)'
             }
-            Write-Log -Status 'ERROR' -Message "$sam $reason"
+            Write-LabLog -Status 'ERROR' -Message "$sam $reason"
             $count.Errors++
         }
     }
 }
 
-Write-Log -Status 'END' -Message ('Created {0}, skipped {1}, errors {2}' -f $count.Created, $count.Skipped, $count.Errors)
+Write-LabLog -Status 'END' -Message ('Created {0}, skipped {1}, errors {2}' -f $count.Created, $count.Skipped, $count.Errors)
