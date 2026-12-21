@@ -1,15 +1,17 @@
-﻿name: Lint PowerShell
+﻿name: Lint
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   psscriptanalyzer:
+    name: PowerShell (PSScriptAnalyzer)
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repo
@@ -22,3 +24,24 @@ jobs:
           $results = Invoke-ScriptAnalyzer -Path ./windows -Recurse -Severity Error, Warning
           $results | Format-Table RuleName, Severity, ScriptName, Line, Message -AutoSize -Wrap
           if ($results) { throw "PSScriptAnalyzer found $($results.Count) issue(s)" }
+
+  shellcheck:
+    name: Bash (ShellCheck + LF line endings)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v6
+
+      - name: Check Linux files use LF line endings
+        run: |
+          if grep -rlI $'\r' --include='*.sh' --include='*.service' --include='*.timer' .; then
+            echo "::error::Files above have Windows (CRLF) line endings"
+            exit 1
+          fi
+          echo "All Linux files use LF"
+
+      - name: Run ShellCheck
+        run: |
+          shellcheck --version
+          find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 --no-run-if-empty shellcheck
+          echo "ShellCheck: clean"
