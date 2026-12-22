@@ -26,7 +26,7 @@ Hypervisor: VMware Workstation Pro (migrated from VirtualBox). Networks: an isol
 
 ## Troubleshooting tickets
 
-23 break-and-fix tickets, each documented with symptom, diagnosis, cause, fix and verification.
+27 break-and-fix tickets, each documented with symptom, diagnosis, cause, fix and verification.
 
 | Area | Examples |
 | --- | --- |
@@ -35,6 +35,7 @@ Hypervisor: VMware Workstation Pro (migrated from VirtualBox). Networks: an isol
 | Linux | AD login policy, SSH key file permissions, wrong DNS server in netplan, firewall rule order |
 | Git | Rejected push, merge conflict, leaked secret removed from history, HTTPS remote and key permissions |
 | Docker | Port taken by another container, crash loop from a Compose override file, database volume dropped from the config, typo in an image tag |
+| Automation | Windows line endings in a Linux script, overridden backup schedule, wrong script path in a scheduled task, renamed database container |
 
 ## Repository layout
 
@@ -51,4 +52,4 @@ No passwords, keys, tenant names or other secrets are stored in this repository.
 
 ## Roadmap
 
-Done: Active Directory, Microsoft 365, Ubuntu Linux (with Linux tickets L1-L4), Git and GitHub (branches, pull requests, Actions, tickets G1-G4), Docker (Engine, Compose service, tickets D1-D4), automation (PowerShell, Bash, systemd timers, GitHub Actions). Next: Kubernetes, Grafana and Prometheus monitoring.
+Done: Active Directory, Microsoft 365, Ubuntu Linux (with Linux tickets L1-L4), Git and GitHub (branches, pull requests, Actions, tickets G1-G4), Docker (Engine, Compose service, tickets D1-D4), automation (PowerShell, Bash, systemd timers, GitHub Actions, tickets A1-A4). Next: Kubernetes, Grafana and Prometheus monitoring.
