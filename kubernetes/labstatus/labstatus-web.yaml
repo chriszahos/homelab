@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: labstatus
+  name: labstatus
+spec:
+  selector:
+    app: labstatus
+  ports:
+    - port: 80
+      targetPort: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  namespace: labstatus
+  name: labstatus
+spec:
+  rules:
+    - host: labstatus.lab.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: labstatus
+                port:
+                  number: 80

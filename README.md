@@ -44,6 +44,7 @@ Hypervisor: VMware Workstation Pro (migrated from VirtualBox). Networks: an isol
 | `windows/` | PowerShell scripts for DC01 and PC01 |
 | `linux/` | Sanitised UBU01 configuration files, Bash scripts (`ubu01/scripts/`) and systemd units (`ubu01/systemd/`) |
 | `docker/` | Docker Compose projects: `labstatus` (Dockerfile, compose.yaml, README) |
+| `kubernetes/` | Kubernetes files for the K3s cluster: `labstatus` (app, database, access rules) and `web` (first test app) |
 | `.github/workflows/` | GitHub Actions: PSScriptAnalyzer, ShellCheck and a line-ending check on every pull request and push to main |
 
 ## Security
