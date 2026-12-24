@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: labstatus
+  name: labstatus-config
+data:
+  APP_VERSION: "0.3.1"
+  DB_HOST: labstatus-db
+  DB_NAME: labstatus
+  DB_USER: labstatus
+  DB_PASSWORD_FILE: /etc/labstatus/db_password

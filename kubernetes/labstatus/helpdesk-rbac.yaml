@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: helpdesk
+  namespace: labstatus
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: helpdesk-read
+  namespace: labstatus
+rules:
+  - apiGroups: ["", "apps", "networking.k8s.io", "discovery.k8s.io"]
+    resources: ["pods", "pods/log", "services", "events", "configmaps", "deployments", "replicasets", "statefulsets", "ingresses", "endpointslices", "persistentvolumeclaims"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: helpdesk-read
+  namespace: labstatus
+subjects:
+  - kind: ServiceAccount
+    name: helpdesk
+    namespace: labstatus
+roleRef:
+  kind: Role
+  name: helpdesk-read
+  apiGroup: rbac.authorization.k8s.io
