@@ -14,7 +14,7 @@
 
 ## Deploy labstatus
 
-The image is built from `docker/labstatus/app` and imported on every node (no registry yet).
+The image is built by GitHub Actions and pulled from `ghcr.io/chriszahos/labstatus`.
 
 ~~bash
 cd labstatus
