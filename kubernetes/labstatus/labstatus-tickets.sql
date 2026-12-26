@@ -31,5 +31,9 @@ INSERT INTO tickets (summary) VALUES
 ('K1 Kubernetes: Website shows "no available server"'),
 ('K2 Kubernetes: Website shows "404 page not found"'),
 ('K3 Kubernetes: Website shows "Bad Gateway" after an update'),
-('K4 Kubernetes: Cluster check reports a problem, website works');
+('K4 Kubernetes: Cluster check reports a problem, website works'),
+('K5 Kubernetes: Ticket page down after maintenance'),
+('K6 Kubernetes: Ticket page shows "Bad Gateway", pods healthy'),
+('K7 Kubernetes: Update of the ticket app never finishes, website works'),
+('K8 Kubernetes: Helpdesk can''t open the logs ("Forbidden")');
 COMMIT;
