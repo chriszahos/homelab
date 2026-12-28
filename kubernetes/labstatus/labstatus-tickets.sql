@@ -35,5 +35,9 @@ INSERT INTO tickets (summary) VALUES
 ('K5 Kubernetes: Ticket page down after maintenance'),
 ('K6 Kubernetes: Ticket page shows "Bad Gateway", pods healthy'),
 ('K7 Kubernetes: Update of the ticket app never finishes, website works'),
-('K8 Kubernetes: Helpdesk can''t open the logs ("Forbidden")');
+('K8 Kubernetes: Helpdesk can''t open the logs ("Forbidden")'),
+('K9 Kubernetes: Ticket page down after server updates'),
+('K10 Kubernetes: New version of the ticket app isn''t running, website works'),
+('K11 Kubernetes: Hello website down after a Helm change'),
+('K12 Kubernetes: Old tickets missing from the ticket page');
 COMMIT;
